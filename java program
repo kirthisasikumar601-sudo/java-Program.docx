@@ -1,0 +1,35 @@
+// Interface
+interface InterestRate {
+    double calculateInterest(double balance);
+}
+
+// Savings Account
+class SavingsAccount implements InterestRate {
+    public double calculateInterest(double balance) {
+        return balance * 0.04 / 12;
+    }
+}
+
+// Loan Account
+class LoanAccount implements InterestRate {
+    public double calculateInterest(double balance) {
+        return balance * 0.10 / 12;
+    }
+}
+
+// Main class (IMPORTANT)
+public class Main {
+    public static void main(String[] args) {
+
+        InterestRate savings = new SavingsAccount();
+        InterestRate loan = new LoanAccount();
+
+        double amount = 10000;
+
+        System.out.println("Savings Monthly Interest: " +
+                savings.calculateInterest(amount));
+
+        System.out.println("Loan Monthly Interest: " +
+                loan.calculateInterest(amount));
+    }
+}
